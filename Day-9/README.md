@@ -1,4 +1,4 @@
-Telegram bot
+# Sweet Crumbs Bakery Telegram Bot
 
 # Credentials Setup Guide (`credentials.json` & `.env`)
 Follow these two parts one after another to generate both required configuration files for your agent.
