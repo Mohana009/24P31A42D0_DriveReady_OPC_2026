@@ -1,0 +1,49 @@
+2026-12-03 19:18:43,132 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:18:43,153 supervisor -> sales (User asks about price, a customer query => sales)
+2026-12-03 19:18:44,093 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:18:45,492 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:18:46,335 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-03 19:21:58,612 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:21:58,618 supervisor -> sales (User asks about price, a sales inquiry.)
+2026-12-03 19:21:59,213 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:00,174 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:00,681 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:00,684 sales: order=None
+2026-12-03 19:22:00,687 supervisor -> FINISH (customer answered)
+2026-12-03 19:22:16,467 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:16,472 supervisor -> sales (Customer wants to order cupcakes, needs sales handling.)
+2026-12-03 19:22:17,256 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:18,360 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:18,362 sales: order=None
+2026-12-03 19:22:18,362 supervisor -> FINISH (customer answered)
+2026-12-03 19:22:31,693 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:31,698 supervisor -> sales (User is likely a customer inquiring about a product (Mohana Dec 17 eggless), not an owner request or complete order.)
+2026-12-03 19:22:32,283 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:32,945 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:32,950 sales: order=None
+2026-12-03 19:22:32,952 supervisor -> FINISH (customer answered)
+2026-12-03 19:22:51,209 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:22:51,211 supervisor -> FINISH (No owner request, no customer query, and no pending order to process.)
+2026-12-03 19:22:51,213 error
+Traceback (most recent call last):
+  File "C:\Users\Mohana\Desktop\agentic-ai\day-8\app.py", line 21, in <module>
+    print("Bot:", result["reply"])
+                  ~~~~~~^^^^^^^^^
+KeyError: 'reply'
+2026-12-03 19:24:01,875 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:01,884 supervisor -> sales (Customer is requesting to place an order for cupcakes)
+2026-12-03 19:24:03,210 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:03,852 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:04,770 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:05,610 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:05,614 sales: order={'name': 'Mohana', 'item': 'cupcake', 'qty': 8, 'date': 'Dec 17', 'eggless': True, 'total': 640}
+2026-12-03 19:24:06,571 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:06,577 supervisor -> operations (Customer placed an order (has_order true) and sales already handled; now needs order processing.)
+2026-12-03 19:24:10,583 owner_approval: approved=True
+2026-12-03 19:24:10,587 operations: saved and invoiced Rs 640
+2026-12-03 19:24:10,589 supervisor -> FINISH (order handled)
+2026-12-03 19:24:32,331 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:32,341 supervisor -> marketing (Owner is asking about inventory, which is a marketing request for promotional text.)
+2026-12-03 19:24:33,364 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 19:24:33,370 marketing: draft post written
+2026-12-03 19:24:33,376 supervisor -> FINISH (post drafted)
