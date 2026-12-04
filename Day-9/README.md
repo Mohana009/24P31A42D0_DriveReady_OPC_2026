@@ -1,5 +1,60 @@
 # Sweet Crumbs Bakery Telegram Bot
 
+# Telegram Bot Setup Guide
+
+Follow these four steps to create a Telegram bot, retrieve your Owner Chat ID, and connect both to your Python agent.
+
+---
+
+## Step 1: Create Your Bot on Telegram (`TELEGRAM_BOT_TOKEN`)
+1. Open the **Telegram** app on your phone or desktop.
+2. Search for **`@BotFather`** (verified blue checkmark) and open the chat.
+3. Click **Start** (or send `/start`).
+4. Send the command `/newbot`.
+5. **Enter a Display Name:** Type the public name users will see (e.g., `GreenView PG Assistant`) and send it.
+6. **Enter a Username:** Type a unique username that **must end with `bot`** (e.g., `greenview_pg_helper_bot`) and send it.
+7. Copy the **HTTP API token** provided by `@BotFather` (format: `789123456:AAH_xxxxxxxxxxxxxxxxxxxxxxxxxxx`).
+
+---
+
+## Step 2: Get Your Owner Chat ID (`OWNER_CHAT_ID`)
+Your bot uses your numeric Telegram ID to identify the Owner/Warden, send **Approve / Decline** inline buttons, and unlock Owner-only features.
+1. Search for **`@userinfobot`** in Telegram and open the chat.
+2. Click **Start** (or send `/start`).
+3. Copy the numeric ID shown next to **`Id:`** (e.g., `8380481234`).
+
+---
+
+## Step 3: Add Credentials to Your `.env` File
+1. Open your project folder in VS Code and open the **`.env`** file.
+2. Add both values on separate lines without quotes or extra spaces around `=`:
+   ```env
+   TELEGRAM_BOT_TOKEN=789123456:AAH_xxxxxxxxxxxxxxxxxxxxxxxxxxx
+   OWNER_CHAT_ID=8380481234
+   ```
+3. Press **`Ctrl + S`** to save `.env`.
+
+---
+
+## Step 4: Run & Activate Your Bot
+1. Install the Telegram library inside your virtual environment (if not already installed):
+   ```bash
+   pip install python-telegram-bot
+   ```
+2. Start your bot from the terminal:
+   ```bash
+   python bot.py
+   ```
+   Confirm the terminal outputs `Application started`.
+3. **Activate the Chat:** Open Telegram, search for your new bot by its `@username`, and click **Start** (or send `/start`).
+
+> **Important Note:** Telegram blocks bots from initiating messages to any user (including the Owner) until that user has opened the bot and pressed **Start** at least once. Completing Step 4 prevents `telegram.error.BadRequest: Chat not found` errors during approval workflows.
+
+
+
+
+
+
 # Credentials Setup Guide (`credentials.json` & `.env`)
 Follow these two parts one after another to generate both required configuration files for your agent.
 
